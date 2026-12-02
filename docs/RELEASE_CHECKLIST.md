@@ -42,7 +42,7 @@ publish before section 1 is done.
       (iTunes or Apple Devices app).
 - [ ] Test on macOS and Windows: list, send, pull-runs. Windows 2026-11-21:
       send works (pymobiledevice3, Apple drivers; the plan opens in
-      FreeFlight 6 with its waypoints); pull-runs not tried yet. macOS untested.
+      FreeFlight 6 with its waypoints); pull-runs works (2026-12-02). macOS untested.
 - [ ] Test with a fresh iPhone that has never trusted the computer.
 
 ### Android (test with the old Android phone)
