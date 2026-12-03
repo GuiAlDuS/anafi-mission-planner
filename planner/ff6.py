@@ -33,7 +33,9 @@ The first waypoint (over home) gets the line heading too. A waypoint's yaw is
 applied on the way to it, and the drone only turns to the next yaw after
 arriving: with 360 on the first waypoint (what FreeFlight writes when it
 re-saves a plan), the real drone flew to line 1 facing north and turned during
-line 1, so its first 6 photos rotated 9 -> 175 deg (fw 1.8.2, 2026-12-02).
+line 1, so its first 6 photos rotated 9 -> 175 deg (fw 1.8.2, 2026-12-02). With
+the heading on the first waypoint it turned on the way to line 1 and all 22
+photos were within 0.6 deg of the line heading (2026-12-03).
 """
 
 from __future__ import annotations

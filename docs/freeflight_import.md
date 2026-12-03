@@ -141,8 +141,13 @@ uv run anafi-drone freeflight pull -o freeflight_plans/     # copy all plans bac
   in FreeFlight, its files were byte-identical to what we sent; after a
   re-save in the app the first waypoint was back to 360 (the other yaws
   kept). So **don't save a sent plan in FreeFlight**: change it in the
-  planner and send it again. Not flown yet: whether the turn finishes on a
-  short home → line 1 leg (a 180° turn takes about 9 s).
+  planner and send it again. Flown 2026-12-03 (same plan, fw 1.8.2): the
+  drone climbed facing north, started the turn on reaching the top over home,
+  turned at about 21°/s on the way to line 1, and finished while stopping to
+  reverse at line 1's start; all 22 photos at 176.6–177.2°. So pressing Start
+  doesn't reset the yaw either. Untested: a layout where the drone reaches
+  line 1 sooner than the turn takes (up to about 9 s for 180°) and flies on
+  without stopping; its first photos could still be rotated.
 - Climb and descent are vertical over home: the plan's first waypoint is above
   home at survey altitude, and it ends above home at survey altitude, then at
   5 m (`END_ALTITUDE_M` in `planner/ff6.py`). Before 2026-11-02 plans started
