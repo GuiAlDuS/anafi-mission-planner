@@ -25,10 +25,17 @@ Photo plans keep one heading (the first line's) for the whole flight: with
 `follow: 1` (the app's default) FreeFlight recomputes every yaw to face the
 next waypoint, and the drone turns gradually along each line toward the next
 line, so photos rotate up to 90 deg within a line (simulator, 2026-11-09).
-With `follow: 0` the app keeps our yaws; it re-saves the first waypoint's yaw
-as 360 and keeps view mode 1, and the drone then holds the heading (all 52
-photos at 86-90 deg in the simulator, flying the file FreeFlight re-wrote).
+With `follow: 0` the app keeps our yaws and the drone holds the heading (all 52
+photos at 86-90 deg in the simulator, flying a file FreeFlight re-wrote).
 Same flight time either way. Idea from drone-est-captures.fr.
+
+The first waypoint (over home) gets the line heading too. A waypoint's yaw is
+applied on the way to it, and the drone only turns to the next yaw after
+arriving: with 360 on the first waypoint (what FreeFlight writes when it
+re-saves a plan), the real drone flew to line 1 facing north and turned during
+line 1, so its first 6 photos rotated 9 -> 175 deg (fw 1.8.2, 2026-12-02). With
+the heading on the first waypoint it turned on the way to line 1 and all 22
+photos were within 0.6 deg of the line heading (2026-12-03).
 """
 
 from __future__ import annotations
@@ -127,11 +134,11 @@ def camera_actions(n_points: int, photo_period_s: float | None = None, first_lin
 
 
 def _plan_yaws(points: Sequence[LatLon], fixed_yaw_deg: float | None) -> list[float]:
-    """Each waypoint's yaw: FreeFlight's face-the-next-one rule, or one fixed heading
-    (the first waypoint then says 360, as FreeFlight re-saves it)."""
+    """Each waypoint's yaw: FreeFlight's face-the-next-one rule, or one fixed heading on
+    every waypoint, the first included, so the drone turns before line 1, not on it."""
     if fixed_yaw_deg is None:
         return _yaws(points)
-    return [360.0] + [fixed_yaw_deg % 360] * (len(points) - 1)
+    return [fixed_yaw_deg % 360] * len(points)
 
 
 def saved_plan(title: str, points: Sequence[LatLon], altitude_m: float | Sequence[float], speed_ms: float,
